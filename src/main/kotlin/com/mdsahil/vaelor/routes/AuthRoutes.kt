@@ -1,14 +1,16 @@
 package com.mdsahil.vaelor.routes
 
+import at.favre.lib.crypto.bcrypt.BCrypt
 import io.ktor.server.response.respond
 import com.mdsahil.vaelor.models.AuthResponse
 import com.mdsahil.vaelor.models.RegisterRequest
+import com.mdsahil.vaelor.repository.UserRepository
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.post
 
-fun Route.authRoutes(){
+fun Route.authRoutes(userRepository: UserRepository){
     post("/register") {
         val request = call.receive<RegisterRequest>()
 
@@ -19,6 +21,26 @@ fun Route.authRoutes(){
             )
             return@post
         }
+        val passwordHash = BCrypt.withDefaults()
+            .hashToString(12,request.password.toCharArray())
+
+        if (userRepository.findByEmail(request.email) != null) {
+            call.respond(
+                HttpStatusCode.Conflict,
+                AuthResponse(
+                    message = "An account with this email already exists",
+                    email = request.email
+                )
+            )
+            return@post
+        }
+
+        val user = userRepository.createUser(
+            email = request.email,
+            passwordHash = passwordHash
+        )
+
+
         call.respond(
             HttpStatusCode.Created,
             AuthResponse(

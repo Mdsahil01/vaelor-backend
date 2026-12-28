@@ -26,6 +26,7 @@ dependencies {
     implementation(ktorLibs.server.resources)
     implementation(ktorLibs.server.statusPages)
     implementation(libs.logback.classic)
+    implementation("at.favre.lib:bcrypt:0.10.2")
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
