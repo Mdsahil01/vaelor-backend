@@ -1,9 +1,0 @@
-ktor:
-  deployment:
-    port: 8080
-  application:
-    modules:
-      - com.mdsahil.vaelor.plugins.SerializationKt.configureSerialization
-      - com.mdsahil.vaelor.plugins.SecurityKt.configureSecurity
-      - com.mdsahil.vaelor.plugins.StatusPagesKt.configureStatusPages
-      - com.mdsahil.vaelor.plugins.RoutingKt.configureRouting
