@@ -1,38 +1,83 @@
-# ktor-sample
+ # vaelor-backend
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
+Backend authentication API for **Vaelor**, built with **Kotlin** and **Ktor**. It handles user registration with secure password hashing using BCrypt, email normalization, and duplicate account protection.
 
-Here are some useful links to get you started:
- * [Ktor Documentation](https://ktor.io/docs/home.html)
- * [Ktor GitHub page](https://github.com/ktorio/ktor)
- * [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). [Request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up).
+## Tech Stack
+- **Language:** Kotlin
+- **Framework:** Ktor (Netty engine)
+- **Serialization:** Kotlinx Serialization (JSON)
+- **Security:** `at.favre.lib:bcrypt` (cost factor 12)
+- **Build Tool:** Gradle
 
-
-## Features
-Here's a list of features included in this project:
-
-| Name | Description |
-|------|-------------|
-| [Status Pages](https://start.ktor.io/p/io.ktor/server-status-pages) | Provides exception handling for routes |
-| [Authentication](https://start.ktor.io/p/io.ktor/server-auth) | Provides extension point for handling the Authorization header |
-| [Authentication JWT](https://start.ktor.io/p/io.ktor/server-auth-jwt) | Handles JSON Web Token (JWT) bearer authentication scheme |
-| [Content Negotiation](https://start.ktor.io/p/io.ktor/server-content-negotiation) | Provides automatic content conversion according to Content-Type and Accept headers |
-| [kotlinx.serialization](https://start.ktor.io/p/io.ktor/server-kotlinx-serialization) | Handles JSON serialization using kotlinx.serialization library |
-| [Resources](https://start.ktor.io/p/io.ktor/server-resources) | Provides type-safe routing |
-
-
-## Building & Running
-To build or run the project, use one of the following tasks:
-
-
-| Task | Description |
-|------|-------------|
-| `./gradlew test`    | Run the tests     |
-| `./gradlew build`   | Build the project |
-| `./gradlew run`     | Run the server    |
-
-If the server starts successfully, you'll see the following output:
+## Project Structure
+```text
+src/main/kotlin/com/mdsahil/vaelor/
+├── models/
+│   └── AuthModels.kt        # RegisterRequest, AuthResponse, User
+├── plugins/
+│   └── Routing.kt           # Dependency wiring & route registration
+├── repository/
+│   └── UserRepository.kt    # Thread-safe in-memory user store (ConcurrentHashMap)
+└── routes/
+    └── AuthRoutes.kt        # Authentication endpoints
 ```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
+
+## API Endpoints
+
+### Register a User
+- **Endpoint:** `POST /register`
+- **Request Body:**
+```json
+{
+  "name": "Sahil",
+  "email": "sahil@vaelor.com",
+  "password": "password123"
+}
 ```
+- **Responses:**
+  - `201 Created` — User registered successfully
+    ```json
+    {
+      "message": "User registered successfully",
+      "email": "sahil@vaelor.com"
+    }
+    ```
+  - `400 Bad Request` — Missing name/email or password shorter than 6 characters
+  - `409 Conflict` — An account with this email already exists
+
+## Running Locally
+
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/Mdsahil01/vaelor-backend.git](https://github.com/Mdsahil01/vaelor-backend.git)
+   cd vaelor-backend
+   ```
+
+2. Start the server:
+   - **Windows (PowerShell):**
+     ```powershell
+     .\gradlew.bat run
+     ```
+   - **macOS / Linux:**
+     ```bash
+     ./gradlew run
+     ```
+
+   The server starts at `http://localhost:8080`.
+
+3. Test `POST /register` (PowerShell):
+   ```powershell
+   $body = @{ name = "Sahil"; email = "sahil@vaelor.com"; password = "password123" } | ConvertTo-Json
+   Invoke-RestMethod -Uri "http://localhost:8080/register" -Method Post -ContentType "application/json" -Body $body
+   ```
+
+## Roadmap
+- [x] `POST /register` with BCrypt password hashing & duplicate check
+- [ ] `POST /login` with BCrypt password verification
+- [ ] JWT authentication & protected routes
+- [ ] Database persistence
+
+## Author
+**Mohammed Sahil**
+- GitHub: [@Mdsahil01](https://github.com/Mdsahil01)
+- LinkedIn: [in/mdsahil01](https://www.linkedin.com/in/mdsahil01)
