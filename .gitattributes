@@ -1,5 +1,6 @@
-gradlew linguist-vendored
-gradlew.bat linguist-vendored
-*.html linguist-vendored
-*.css linguist-vendored
-*.js linguist-vendored
+﻿gradlew linguist-vendored=true
+gradlew.bat linguist-vendored=true
+*.html linguist-vendored=true
+*.css linguist-vendored=true
+*.js linguist-vendored=true
+*.kt linguist-detectable=true
