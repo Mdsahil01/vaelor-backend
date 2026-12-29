@@ -13,7 +13,7 @@ Backend authentication API for **Vaelor**, built with **Kotlin** and **Ktor**. I
 ```text
 src/main/kotlin/com/mdsahil/vaelor/
 ├── models/
-│   └── AuthModels.kt        # RegisterRequest, AuthResponse, User
+│   └── AuthModels.kt        # RegisterRequest, LoginRequest, AuthResponse, User
 ├── plugins/
 │   └── Routing.kt           # Dependency wiring & route registration
 ├── repository/
@@ -45,6 +45,26 @@ src/main/kotlin/com/mdsahil/vaelor/
   - `400 Bad Request` — Missing name/email or password shorter than 6 characters
   - `409 Conflict` — An account with this email already exists
 
+### Log In
+- **Endpoint:** `POST /login`
+- **Request Body:**
+```json
+{
+  "email": "sahil@vaelor.com",
+  "password": "password123"
+}
+```
+- **Responses:**
+  - `200 OK` — Login successful
+    ```json
+    {
+      "message": "Login successful",
+      "email": "sahil@vaelor.com"
+    }
+    ```
+  - `400 Bad Request` — Email and password are required
+  - `401 Unauthorized` — Invalid email or password
+
 ## Running Locally
 
 1. Clone the repository:
@@ -73,7 +93,7 @@ src/main/kotlin/com/mdsahil/vaelor/
 
 ## Roadmap
 - [x] `POST /register` with BCrypt password hashing & duplicate check
-- [ ] `POST /login` with BCrypt password verification
+- [x] `POST /login` with BCrypt password verification
 - [ ] JWT authentication & protected routes
 - [ ] Database persistence
 
